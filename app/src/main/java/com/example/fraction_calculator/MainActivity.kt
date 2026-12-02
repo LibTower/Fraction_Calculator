@@ -2,32 +2,33 @@ package com.example.fraction_calculator
 
 import android.os.Bundle
 import android.view.View
-import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.fraction_calculator.databinding.ActivityMainBinding
+import com.example.fraction_calculator.calculator.ExpressionBuilder
 
 class MainActivity : AppCompatActivity() {
+    private val expressionBuilder = ExpressionBuilder()
     private lateinit var binding: ActivityMainBinding
-    fun onButtonClick(view: View): String {
+    fun getButtonSymbol(view: View): Char {
         return when (view.id) {
-            R.id.buttonZero -> "0"
-            R.id.buttonOne -> "1"
-            R.id.buttonTwo -> "2"
-            R.id.buttonThree -> "3"
-            R.id.buttonFour -> "4"
-            R.id.buttonFive -> "5"
-            R.id.buttonSix -> "6"
-            R.id.buttonSeven -> "7"
-            R.id.buttonEight -> "8"
-            R.id.buttonNine -> "9"
-            R.id.buttonPlus -> "+"
-            R.id.buttonMinus -> "-"
-            R.id.buttonDivision -> "/"
-            R.id.buttonMultiplication -> "*"
-            else -> ""
+            R.id.buttonZero -> '0'
+            R.id.buttonOne -> '1'
+            R.id.buttonTwo -> '2'
+            R.id.buttonThree -> '3'
+            R.id.buttonFour -> '4'
+            R.id.buttonFive -> '5'
+            R.id.buttonSix -> '6'
+            R.id.buttonSeven -> '7'
+            R.id.buttonEight -> '8'
+            R.id.buttonNine -> '9'
+            R.id.buttonPlus -> '+'
+            R.id.buttonMinus -> '-'
+            R.id.buttonDivision -> '/'
+            R.id.buttonMultiplication -> '*'
+            else -> ' '
         }
     }
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,7 +41,6 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
             }
-            val display = findViewById<TextView>(R.id.display)
             val buttons = listOf(
                 binding.buttonZero,
                 binding.buttonOne,
@@ -63,10 +63,10 @@ class MainActivity : AppCompatActivity() {
             buttons.forEach{ button ->
                 button.setOnClickListener {
                     if (button.id == R.id.buttonErazse){
-                        display.text = ""
+                        binding.display.text = expressionBuilder.clear()
                     }
                     else {
-                        display.text = display.text.toString() + onButtonClick(button)
+                        binding.display.text = expressionBuilder.append(getButtonSymbol(button))
                     }
                 }
             }
