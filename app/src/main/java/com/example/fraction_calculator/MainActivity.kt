@@ -56,7 +56,8 @@ class MainActivity : AppCompatActivity() {
                 binding.buttonMinus,
                 binding.buttonDivision,
                 binding.buttonMultiplication,
-                binding.buttonErazse
+                binding.buttonErazse,
+                binding.buttonEqual
 
             )
 
@@ -64,6 +65,9 @@ class MainActivity : AppCompatActivity() {
                 button.setOnClickListener {
                     if (button.id == R.id.buttonErazse){
                         binding.display.text = expressionBuilder.clear()
+                    }
+                    else if (button.id == R.id.buttonEqual){
+                        binding.display.text = expressionBuilder.getExpression()
                     }
                     else {
                         binding.display.text = expressionBuilder.append(getButtonSymbol(button))
