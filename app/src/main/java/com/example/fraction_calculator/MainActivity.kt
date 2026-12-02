@@ -55,13 +55,19 @@ class MainActivity : AppCompatActivity() {
                 binding.buttonPlus,
                 binding.buttonMinus,
                 binding.buttonDivision,
-                binding.buttonMultiplication
+                binding.buttonMultiplication,
+                binding.buttonErazse
 
             )
 
             buttons.forEach{ button ->
                 button.setOnClickListener {
-                    display.text = display.text.toString() + onButtonClick(button)
+                    if (button.id == R.id.buttonErazse){
+                        display.text = ""
+                    }
+                    else {
+                        display.text = display.text.toString() + onButtonClick(button)
+                    }
                 }
             }
 
