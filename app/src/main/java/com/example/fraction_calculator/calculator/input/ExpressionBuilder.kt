@@ -1,4 +1,4 @@
-package com.example.fraction_calculator.calculator
+package com.example.fraction_calculator.calculator.input
 
 class ExpressionBuilder {
     private val restrictedSymbols = setOf('-', '+', '/', '*')

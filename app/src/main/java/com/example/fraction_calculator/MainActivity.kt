@@ -7,7 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.fraction_calculator.databinding.ActivityMainBinding
-import com.example.fraction_calculator.calculator.ExpressionBuilder
+import com.example.fraction_calculator.calculator.input.ExpressionBuilder
 
 class MainActivity : AppCompatActivity() {
     private val expressionBuilder = ExpressionBuilder()
