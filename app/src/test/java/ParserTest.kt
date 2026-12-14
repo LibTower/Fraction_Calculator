@@ -1,5 +1,6 @@
 import org.junit.Test
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 
 import com.example.fraction_calculator.calculator.Parser.Parser
 import com.example.fraction_calculator.calculator.Parser.ExpressionNode
@@ -128,6 +129,7 @@ class ParserTest{
         ), result)
 
     }
+
     @Test
     fun parseLongExpression() {
         val parser = Parser()
@@ -244,5 +246,77 @@ class ParserTest{
             ),
             result
         )
+    }
+
+    @Test
+    fun parseEmptyExpression() {
+        val parser = Parser()
+
+        assertThrows(IllegalArgumentException::class.java) {
+            parser.parse(emptyList())
+        }
+    }
+
+    @Test
+    fun parseExpressionStartingWithOperator() {
+        val parser = Parser()
+        val tokens = listOf(
+            Token.Plus,
+            Token.Number("5")
+        )
+
+        assertThrows(IllegalArgumentException::class.java) {
+            parser.parse(tokens)
+        }
+    }
+
+    @Test
+    fun parseExpressionEndingWithOperator() {
+        val parser = Parser()
+        val tokens = listOf(
+            Token.Number("5"),
+            Token.Plus
+        )
+
+        assertThrows(IllegalArgumentException::class.java) {
+            parser.parse(tokens)
+        }
+    }
+
+    @Test
+    fun parseTwoOperatorsInARow() {
+        val parser = Parser()
+        val tokens = listOf(
+            Token.Number("5"),
+            Token.Plus,
+            Token.Multiply,
+            Token.Number("3")
+        )
+
+        assertThrows(IllegalArgumentException::class.java) {
+            parser.parse(tokens)
+        }
+    }
+
+    @Test
+    fun parseTwoNumbersInARow() {
+        val parser = Parser()
+        val tokens = listOf(
+            Token.Number("5"),
+            Token.Number("3")
+        )
+
+        assertThrows(IllegalArgumentException::class.java) {
+            parser.parse(tokens)
+        }
+    }
+
+    @Test
+    fun parseExpressionWithOnlyOperator() {
+        val parser = Parser()
+
+        assertThrows(IllegalArgumentException::class.java) {
+            parser.parse(listOf(Token.Minus))
+        }
     }
 }
